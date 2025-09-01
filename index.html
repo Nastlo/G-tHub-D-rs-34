@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İki Görev Bir Arada</title>
+    <style>
+        #infoText {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <p>Say: <span id="counter">0</span></p>
+    
+    <p id="infoText">Bu, bir məlumat mətni.</p>
+
+    <button id="mainBtn">Artır və Göstər</button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const mainBtn = document.getElementById('mainBtn');
+            const counterSpan = document.getElementById('counter');
+            const infoText = document.getElementById('infoText');
+            
+            let counterValue = 0;
+            
+            mainBtn.addEventListener('click', () => {
+                
+                counterValue++;
+                counterSpan.textContent = counterValue;
+                
+                if (infoText.style.display === 'none') {
+                    infoText.style.display = 'block';
+                } else {
+                    infoText.style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
